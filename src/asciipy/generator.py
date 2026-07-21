@@ -6,12 +6,10 @@ ASCII_CHARS = " .'`\"^,:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkha*#MW
 ASCII_CHARS_LEN = len(ASCII_CHARS)
 
 
-def generate_ascii_art(filePath: pathlib.Path) -> str:
-    image = Image.open(filePath)
+def generate_ascii_art(filepath: pathlib.Path, width: int, invert: bool) -> str:
+    image = Image.open(filepath)
 
     aspect_ratio: float = image.height / image.width
-    # TODO: Move this target width as an argument
-    width: int = 120
     height: int = int(width * aspect_ratio * 0.50)
 
     luma = image.resize((width, height)).convert("L")
