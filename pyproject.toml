@@ -7,6 +7,11 @@ name = "asciipy"
 version = "0.1.0"
 description = "a CLI tool that generates ASCII art from images"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Ali Hakan Kurt", email = "kurtalihakan@outlook.com" }
+]
 requires-python = ">=3.12"
 dependencies = [
     "Pillow>=10.0.0"
@@ -14,3 +19,9 @@ dependencies = [
 
 [project.scripts]
 asciipy = "asciipy.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/alihakankurt/asciipy-cli"
+Documentation = "https://github.com/alihakankurt/asciipy-cli#readme"
+Repository = "https://github.com/alihakankurt/asciipy-cli.git"
+Issues = "https://github.com/alihakankurt/asciipy-cli/issues"

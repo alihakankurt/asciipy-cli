@@ -3,6 +3,7 @@ import os
 import pathlib
 
 from asciipy.generator import generate_ascii_art
+from asciipy.info import get_package_info
 
 
 def check_image_file(arg: str) -> pathlib.Path:
@@ -43,6 +44,13 @@ Created by @alihakankurt
     )
 
     parser.add_argument(
+        "--info",
+        action="store_true",
+        default=False,
+        help="Show the project information",
+    )
+
+    parser.add_argument(
         "filepath",
         type=check_image_file,
         help="Path to the image file to generate ASCII art for",
@@ -65,8 +73,11 @@ Created by @alihakankurt
 
     args = parser.parse_args()
 
-    ascii_art: str = generate_ascii_art(args.filepath, args.width, args.invert)
-    print(ascii_art)
+    if args.info:
+        print(get_package_info())
+    else:
+        ascii_art: str = generate_ascii_art(args.filepath, args.width, args.invert)
+        print(ascii_art)
 
 
 if __name__ == "__main__":
