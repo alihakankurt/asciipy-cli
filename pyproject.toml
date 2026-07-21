@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=80.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asciipy"
+version = "0.1.0"
+description = "a CLI tool that generates ASCII art from images"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "Pillow>=10.0.0"
+]
+
+[project.scripts]
+asciipy = "asciipy.cli:main"
